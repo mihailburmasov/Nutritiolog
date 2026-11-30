@@ -251,8 +251,8 @@ h3 { font-size: clamp(1.25rem, 1vw + 1rem, 1.5rem); }
 
 @media (max-width: 900px) {
   .hero .container { grid-template-columns: 1fr; }
-  .hero-photo { order: -1; max-width: 340px; margin-inline: auto; }
-  .hero-photo-frame { height: min(600px, 65svh); }
+  .hero-photo { max-width: 280px; margin-inline: auto; }
+  .hero-photo-frame { height: auto; width: 100%; aspect-ratio: 4/5; }
   .hero-photo-tag { left: 10px; }
 }
 
