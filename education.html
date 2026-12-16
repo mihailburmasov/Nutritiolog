@@ -23,10 +23,10 @@
     <nav class="nav-main" id="nav-main">
       <a href="index.html">Главная</a>
       <a href="about.html">Обо мне</a>
-      <a href="education.html" aria-current="page">Образование</a>
+      <a href="products.html">Форматы работы</a>
+      <a href="products.html#start">Как начать</a>
+      <a href="products.html#methodichki">Методички</a>
       <a href="reviews.html">Отзывы</a>
-      <a href="products.html">Услуги</a>
-      <a href="articles.html">Статьи</a>
       <a href="contacts.html">Контакты</a>
       <a href="contacts.html" class="btn btn-primary btn-sm mobile-only-cta">Записаться</a>
     </nav>
@@ -78,7 +78,6 @@
         <h4>Контакты</h4>
         <ul>
           <li><a href="tel:+79505609527">+7 950 560 95 27</a></li>
-          <li><a href="https://t.me/MilenaLagutkina" target="_blank" rel="noopener">Написать в Telegram</a></li>
           <li><a href="https://t.me/zdorovo_krasivo" target="_blank" rel="noopener">Канал в Telegram</a></li>
         </ul>
       </div>
@@ -97,13 +96,11 @@
   </div>
 </footer>
 
-<a href="https://t.me/MilenaLagutkina" target="_blank" rel="noopener" class="float-tg" aria-label="Написать в Telegram">📩</a>
-
 <div class="modal-overlay" data-modal="booking">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <button class="modal-close" data-modal-close aria-label="Закрыть">✕</button>
     <h3 id="modal-title" data-modal-title>Запись на консультацию</h3>
-    <p class="lede">Заполните форму — я отвечу в Telegram в ближайшее время.</p>
+    <p class="lede">Форма заявки: выберите формат работы и оставьте контактные данные.</p>
     <form class="js-booking-form">
       <div class="form-field">
         <label for="f-name">Имя</label>
@@ -128,14 +125,9 @@
         <label for="f-comment">Ваш запрос</label>
         <textarea id="f-comment" name="comment" required placeholder="Коротко опишите, с каким вопросом обращаетесь"></textarea>
       </div>
-      <button type="submit" class="btn btn-primary btn-block">Отправить в Telegram</button>
-      <p class="form-note">Нажимая кнопку, вы перейдёте в Telegram с готовым сообщением — останется его отправить.</p>
+      <button type="submit" class="btn btn-primary btn-block" disabled>Отправка пока недоступна</button>
+      <p class="form-note">Форма пока не отправляет данные. Для связи позвоните по номеру <a href="tel:+79505609527">+7 950 560 95 27</a>.</p>
     </form>
-    <div class="form-success">
-      <div class="ico">✅</div>
-      <h3>Открыли Telegram</h3>
-      <p class="lede">Мы подготовили сообщение с вашей заявкой — просто нажмите «Отправить» в чате.</p>
-    </div>
   </div>
 </div>
 

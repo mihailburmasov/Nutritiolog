@@ -44,97 +44,87 @@
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) { yearEl.textContent = new Date().getFullYear(); }
 
-  /* ------------------------------------------------------------------
-     Booking modal
-     Since the site has no payment/booking backend yet, submitting the
-     form opens a prefilled Telegram chat with Milena so the request is
-     delivered immediately. See README for how to wire up a real backend
-     later.
-     ------------------------------------------------------------------ */
-  var modalOverlay = document.querySelector("[data-modal='booking']");
-  var modalForm = modalOverlay ? modalOverlay.querySelector("form") : null;
-  var modalSuccess = modalOverlay ? modalOverlay.querySelector(".form-success") : null;
-  var modalTitle = modalOverlay ? modalOverlay.querySelector("[data-modal-title]") : null;
-  var modalServiceField = modalOverlay ? modalOverlay.querySelector("[name='service']") : null;
+  // Формы остаются на странице, пока не подключён приём заявок.
+  var bookingOverlay = document.querySelector("[data-modal='booking']");
+  var bookingForm = bookingOverlay ? bookingOverlay.querySelector("form") : null;
+  var bookingService = bookingForm ? bookingForm.querySelector("[name='service']") : null;
+  var guideOverlay = document.querySelector("[data-modal='guide']");
+  var guideForm = guideOverlay ? guideOverlay.querySelector("form") : null;
   var lastFocused = null;
 
-  function openModal(presetService) {
-    if (!modalOverlay) return;
+  function openOverlay(overlay) {
+    if (!overlay) return;
     lastFocused = document.activeElement;
-    modalOverlay.classList.add("is-open");
+    overlay.classList.add("is-open");
     document.body.style.overflow = "hidden";
-    if (modalForm) modalForm.style.display = "";
-    if (modalSuccess) modalSuccess.classList.remove("is-visible");
-    if (presetService && modalServiceField) {
-      modalServiceField.value = presetService;
-    }
-    var firstInput = modalOverlay.querySelector("input, select, textarea");
+    var firstInput = overlay.querySelector("input:not([type='hidden']), select, textarea");
     if (firstInput) firstInput.focus();
   }
 
-  function closeModal() {
-    if (!modalOverlay) return;
-    modalOverlay.classList.remove("is-open");
+  function closeOverlay(overlay) {
+    if (!overlay) return;
+    overlay.classList.remove("is-open");
     document.body.style.overflow = "";
     if (lastFocused) lastFocused.focus();
   }
 
-  document.querySelectorAll("[data-open-booking]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      openModal(btn.getAttribute("data-open-booking") || "");
+  document.querySelectorAll("[data-open-booking]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var service = button.getAttribute("data-open-booking");
+      if (bookingService) bookingService.value = service === "Консультация" ? "Видео-консультация" : service;
+      openOverlay(bookingOverlay);
     });
   });
 
-  if (modalOverlay) {
-    modalOverlay.addEventListener("click", function (e) {
-      if (e.target === modalOverlay) closeModal();
+  document.querySelectorAll("[data-buy-guide]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (!guideForm) return;
+      var title = button.getAttribute("data-buy-guide") || "";
+      guideForm.reset();
+      guideForm.querySelector("[name='delivery']").dispatchEvent(new Event("change"));
+      guideForm.querySelector("[name='guide']").value = title;
+      guideOverlay.querySelector("[data-guide-title]").textContent = title;
+      openOverlay(guideOverlay);
     });
-    modalOverlay.querySelectorAll("[data-modal-close]").forEach(function (btn) {
-      btn.addEventListener("click", closeModal);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && modalOverlay.classList.contains("is-open")) closeModal();
+  });
+
+  if (guideForm) {
+    var delivery = guideForm.querySelector("[name='delivery']");
+    var contact = guideForm.querySelector("[name='delivery_contact']");
+    var contactLabel = guideForm.querySelector("[data-guide-contact-label]");
+    var choices = {
+      email: ["Адрес электронной почты", "email", "name@example.ru", "email"],
+      telegram: ["Контакт в Telegram", "text", "@username или номер телефона", "off"],
+      max: ["Контакт в MAX", "text", "Номер телефона или контакт в MAX", "off"]
+    };
+    delivery.addEventListener("change", function () {
+      var choice = choices[delivery.value];
+      contactLabel.textContent = choice[0];
+      contact.type = choice[1];
+      contact.placeholder = choice[2];
+      contact.autocomplete = choice[3];
+      contact.value = "";
     });
   }
 
-  /* Any booking form on the page (modal or inline on Contacts) shares
-     this submit behaviour: build a prefilled Telegram message and open it. */
-  document.querySelectorAll("form.js-booking-form").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var data = new FormData(form);
-      var name = (data.get("name") || "").toString().trim();
-      var contact = (data.get("contact") || "").toString().trim();
-      var service = (data.get("service") || "").toString().trim();
-      var comment = (data.get("comment") || "").toString().trim();
-
-      var lines = ["Здравствуйте, Милена! Хочу записаться."];
-      if (service) lines.push("Услуга: " + service);
-      if (name) lines.push("Имя: " + name);
-      if (contact) lines.push("Контакт: " + contact);
-      if (comment) lines.push("Запрос: " + comment);
-
-      var text = encodeURIComponent(lines.join("\n"));
-      var tgUrl = "https://t.me/" + TELEGRAM_USERNAME + "?text=" + text;
-
-      window.open(tgUrl, "_blank", "noopener");
-
-      var wrap = form.closest(".booking-form-wrap") || form.parentElement;
-      var success = wrap ? wrap.querySelector(".form-success") : null;
-      form.style.display = "none";
-      if (success) success.classList.add("is-visible");
-      form.reset();
+  [bookingOverlay, guideOverlay].forEach(function (overlay) {
+    if (!overlay) return;
+    overlay.addEventListener("click", function (event) {
+      if (event.target === overlay) closeOverlay(overlay);
+    });
+    overlay.querySelectorAll("[data-modal-close], [data-guide-close]").forEach(function (button) {
+      button.addEventListener("click", function () { closeOverlay(overlay); });
     });
   });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      [bookingOverlay, guideOverlay].forEach(function (overlay) {
+        if (overlay && overlay.classList.contains("is-open")) closeOverlay(overlay);
+      });
+    }
+  });
 
-  /* Buy-a-guide buttons build their own prefilled Telegram message */
-  document.querySelectorAll("[data-buy-guide]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var title = btn.getAttribute("data-buy-guide");
-      var text = encodeURIComponent(
-        "Здравствуйте, Милена! Хочу приобрести методичку «" + title + "»."
-      );
-      window.open("https://t.me/" + TELEGRAM_USERNAME + "?text=" + text, "_blank", "noopener");
-    });
+  document.querySelectorAll("form.js-booking-form, form.js-guide-form").forEach(function (form) {
+    form.addEventListener("submit", function (event) { event.preventDefault(); });
   });
 })();

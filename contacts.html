@@ -23,10 +23,10 @@
     <nav class="nav-main" id="nav-main">
       <a href="index.html">Главная</a>
       <a href="about.html">Обо мне</a>
-      <a href="education.html">Образование</a>
+      <a href="products.html">Форматы работы</a>
+      <a href="products.html#start">Как начать</a>
+      <a href="products.html#methodichki">Методички</a>
       <a href="reviews.html">Отзывы</a>
-      <a href="products.html">Услуги</a>
-      <a href="articles.html">Статьи</a>
       <a href="contacts.html" aria-current="page">Контакты</a>
       <a href="contacts.html" class="btn btn-primary btn-sm mobile-only-cta">Записаться</a>
     </nav>
@@ -40,8 +40,8 @@
 <main>
   <section class="page-hero container">
     <p class="eyebrow">Контакты</p>
-    <h1>Свяжитесь со мной удобным способом</h1>
-    <p class="lede">Отвечаю в Telegram обычно в течение дня. Форма ниже за пару кликов подготовит сообщение с вашей заявкой.</p>
+    <h1>Свяжитесь со мной</h1>
+    <p class="lede">Если Вы хотите начать работу, задать вопрос или обсудить возможность сотрудничества, выберите удобный способ связи или оставьте заявку через форму на сайте. Отправка заявок через форму временно недоступна.</p>
   </section>
 
   <section class="section" style="padding-top:0">
@@ -54,10 +54,6 @@
             <a href="tel:+79505609527" class="card" style="display:flex; align-items:center; gap:1rem;">
               <div class="icon-tile" style="margin:0;">📞</div>
               <div><strong style="display:block">Телефон</strong><span style="color:var(--color-text-soft)">+7 950 560 95 27</span></div>
-            </a>
-            <a href="https://t.me/MilenaLagutkina" target="_blank" rel="noopener" class="card" style="display:flex; align-items:center; gap:1rem;">
-              <div class="icon-tile" style="margin:0;">💬</div>
-              <div><strong style="display:block">Telegram (личные сообщения)</strong><span style="color:var(--color-text-soft)">@MilenaLagutkina</span></div>
             </a>
             <a href="https://t.me/zdorovo_krasivo" target="_blank" rel="noopener" class="card" style="display:flex; align-items:center; gap:1rem;">
               <div class="icon-tile" style="margin:0;">📣</div>
@@ -72,14 +68,14 @@
             <span class="ico">🕐</span>
             <div>
               <strong>Время ответа</strong>
-              <p>Обычно отвечаю в Telegram в течение рабочего дня. Формат и время консультаций согласовываем индивидуально.</p>
+              <p>Отвечаю в течение рабочего дня. Формат и время консультаций согласовываем индивидуально.</p>
             </div>
           </div>
         </div>
 
         <div class="card reveal booking-form-wrap">
           <h2>Оставить заявку</h2>
-          <p class="lede" style="margin-bottom:var(--space-md)">Заполните поля — откроется Telegram с готовым текстом заявки, останется его отправить.</p>
+          <p class="lede" style="margin-bottom:var(--space-md)">Заполните поля заявки. Отправка через сайт временно недоступна.</p>
           <form class="js-booking-form">
             <div class="form-field">
               <label for="c-name">Имя</label>
@@ -104,14 +100,9 @@
               <label for="c-comment">Ваш запрос</label>
               <textarea id="c-comment" name="comment" required placeholder="Коротко опишите, с каким вопросом обращаетесь"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">Отправить в Telegram</button>
-            <p class="form-note">Нажимая кнопку, вы перейдёте в Telegram с готовым сообщением — останется его отправить.</p>
+            <button type="submit" class="btn btn-primary btn-block" disabled>Отправка пока недоступна</button>
+            <p class="form-note">Форма пока не отправляет данные. Для связи позвоните по номеру <a href="tel:+79505609527">+7 950 560 95 27</a>.</p>
           </form>
-          <div class="form-success">
-            <div class="ico">✅</div>
-            <h3>Открыли Telegram</h3>
-            <p class="lede">Мы подготовили сообщение с вашей заявкой — просто нажмите «Отправить» в чате.</p>
-          </div>
         </div>
 
       </div>
@@ -139,7 +130,7 @@
         </div>
         <div class="card">
           <h3>Как оплатить методичку?</h3>
-          <p>Нажмите «Узнать цену» на странице «Услуги» — откроется Telegram с заявкой, дальше пришлю цену, реквизиты и файл.</p>
+          <p>Нажмите «Узнать цену» на странице «Форматы работы» — откроется форма заявки на выбранный материал. Отправка заявок временно недоступна.</p>
         </div>
       </div>
     </div>
@@ -167,7 +158,6 @@
         <h4>Контакты</h4>
         <ul>
           <li><a href="tel:+79505609527">+7 950 560 95 27</a></li>
-          <li><a href="https://t.me/MilenaLagutkina" target="_blank" rel="noopener">Написать в Telegram</a></li>
           <li><a href="https://t.me/zdorovo_krasivo" target="_blank" rel="noopener">Канал в Telegram</a></li>
         </ul>
       </div>
@@ -185,8 +175,6 @@
     </div>
   </div>
 </footer>
-
-<a href="https://t.me/MilenaLagutkina" target="_blank" rel="noopener" class="float-tg" aria-label="Написать в Telegram">📩</a>
 
 <script src="js/main.js"></script>
 </body>
